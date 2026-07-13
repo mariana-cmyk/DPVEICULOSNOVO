@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitrine G30 - Parabéns DP Veículos!</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        g30black: '#0A0A0A',
+                        g30dark: '#141414',
+                        g30gray: '#1E1E1E',
+                        g30yellow: '#FACC15',
+                        g30orange: '#F97316',
+                        g30orangeDark: '#EA580C'
+                    },
+                    boxShadow: {
+                        'glow-orange': '0 0 20px rgba(249, 115, 22, 0.35)',
+                        'glow-yellow': '0 0 20px rgba(250, 204, 21, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0A0A0A;
+            color: #F3F4F6;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #FACC15 0%, #F97316 50%, #EA580C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+        }
+        .gradient-border {
+            position: relative;
+        }
+        .gradient-border::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 1rem;
+            padding: 2px;
+            background: linear-gradient(135deg, #FACC15, #F97316);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Header / Navbar -->
+    <header class="border-b border-zinc-800 bg-g30dark/90 backdrop-blur-md sticky top-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="h-10 w-10 rounded-lg bg-gradient-to-tr from-g30orange to-g30yellow flex items-center justify-center font-extrabold text-g30black text-xl shadow-glow-orange animate-pulse">
+                    G30
+                </div>
+                <div>
+                    <span class="text-xl font-black tracking-wider text-white">VITRINE <span class="text-g30orange">G30</span></span>
+                    <p class="text-[10px] text-zinc-400 tracking-widest uppercase">Primeiro Impacto</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="triggerConfetti()" class="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-zinc-800 hover:bg-zinc-700 text-g30yellow border border-g30yellow/30 flex items-center gap-2 transition-all duration-300 active:scale-95">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Celebrar de Novo!
+                </button>
+                <div class="hidden md:flex items-center gap-2 bg-g30gray border border-zinc-800 px-3 py-1.5 rounded-full text-xs text-zinc-400">
+                    <span class="h-2 w-2 rounded-full bg-green-500 animate-ping"></span>
+                    <span>Parceiro AutoAvaliar</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow space-y-8">
+        
+        <!-- Welcome Hero Banner -->
+        <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-g30dark to-g30black border border-zinc-800 p-6 md:p-10 shadow-glow-orange">
+            <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-g30orange/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -left-10 -top-10 w-64 h-64 bg-g30yellow/5  rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+                <div class="space-y-4 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-g30orange/10 border border-g30orange/30 text-g30orange text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-trophy text-g30yellow animate-bounce"></i> Marco de Sucesso Alcançado
+                    </div>
+                    <h1 class="text-3xl md:text-5xl font-black text-g30orange tracking-tight leading-tight">
+                        Parabéns DP Veículos <br class="hidden md:block">pela primeira venda!!!
+                    </h1>
+                    <p class="text-zinc-400 max-w-xl text-sm md:text-base">
+                        Sua jornada na <span class="text-g30yellow font-semibold">Vitrine G30</span> começou com pé direito. O primeiro impacto foi extremamente positivo e provou o power da velocidade no mercado moderno.
+                    </p>
+                </div>
+                
+                <!-- Badge Card (Integrated Premium Photo Gallery) -->
+                <div class="w-full md:w-auto bg-g30gray/80 border border-zinc-700/50 p-5 rounded-2xl backdrop-blur-sm shadow-xl flex flex-col items-center justify-center min-w-[320px] hover:scale-[1.02] transition-transform duration-300">
+                    
+                    <!-- Main Image Preview Container -->
+                    <div class="relative w-full h-48 rounded-xl overflow-hidden mb-3 border border-zinc-700/50 shadow-glow-orange/20">
+                        <img id="mainVehicleImage" src="image_1cf5fe.jpg" alt="Nissan Kicks" class="w-full h-full object-cover transition-all duration-300" onerror="this.onerror=null; this.src='https://placehold.co/600x400/141414/F97316?text=Nissan+Kicks+GDS4B94';">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <span class="absolute top-2 right-2 bg-g30orange text-g30black text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider">
+                            <i class="fa-solid fa-camera mr-0.5"></i> Foto Real
+                        </span>
+                    </div>
+
+                    <!-- Mini Gallery Selectors -->
+                    <div class="flex gap-2 w-full mb-3 justify-center">
+                        <button onclick="switchPhoto('image_1cf5fe.jpg', this)" class="w-14 h-10 rounded border-2 border-g30orange overflow-hidden opacity-100 transition-all focus:outline-none bg-g30black gallery-thumb">
+                            <img src="image_1cf5fe.jpg" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/100x100/141414/F97316?text=Foto+1';">
+                        </button>
+                        <button onclick="switchPhoto('image_1ceeba.jpg', this)" class="w-14 h-10 rounded border border-zinc-700 overflow-hidden opacity-60 hover:opacity-100 transition-all focus:outline-none bg-g30black gallery-thumb">
+                            <img src="image_1ceeba.jpg" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/100x100/141414/F97316?text=Foto+2';">
+                        </button>
+                    </div>
+
+                    <span class="text-[10px] uppercase text-zinc-400 font-bold tracking-widest">Veículo Vendido</span>
+                    <span class="text-lg font-bold text-g30orange mt-1 text-center">Nissan Kicks <span class="text-g30orange">1.6</span> S Manual</span>
+                    <span class="bg-zinc-800 px-3 py-1 rounded text-xs font-semibold text-g30yellow mt-2 border border-zinc-700 tracking-wider">GDS4B94</span>
+                    
+                    <div class="border-t border-zinc-800 w-full my-3"></div>
+                    
+                    <span class="text-2xl font-black text-g30orange">R$ 66.000,00</span>
+                    <div class="mt-1.5 flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full">
+                        <i class="fa-solid fa-sack-dollar text-emerald-400 text-xs"></i>
+                        <span class="text-xs font-extrabold text-emerald-400">+ R$ 2.000,00 de Lucro!</span>
+                    </div>
+                    <p class="text-[10px] text-green-400 mt-2 uppercase font-semibold tracking-wider"><i class="fa-solid fa-bolt"></i> Vendido no mesmo dia!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Counter and Highlights -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 md:gap-6">
+            <!-- Stat 1 -->
+            <div class="bg-g30dark border border-zinc-800 p-5 rounded-xl flex items-center gap-4">
+                <div class="p-4 rounded-lg bg-zinc-900 text-g30yellow">
+                    <i class="fa-solid fa-clock-rotate-left text-2xl"></i>
+                </div>
+                <div>
+                    <span class="text-xs text-zinc-400 block font-medium">Tempo de Exposição</span>
+                    <span class="text-xl font-bold text-g30orange">Menos de 1 dia!</span>
+                    <p class="text-[10px] text-zinc-500">Anunciado e vendido na terça</p>
+                </div>
+            </div>
+            <!-- Stat 2 -->
+            <div class="bg-g30dark border border-zinc-800 p-5 rounded-xl flex items-center gap-4">
+                <div class="p-4 rounded-lg bg-zinc-900 text-g30orange">
+                    <i class="fa-solid fa-money-bill-transfer text-2xl"></i>
+                </div>
+                <div>
+                    <span class="text-xs text-zinc-400 block font-medium">Forma de Recebimento</span>
+                    <span class="text-xl font-bold text-g30orange">Via PIX Direto</span>
+                    <p class="text-[10px] text-green-400">Liquidez imediata e segura</p>
+                </div>
+            </div>
+            <!-- Stat 3 -->
+            <div class="bg-g30dark border border-zinc-800 p-5 rounded-xl flex items-center gap-4">
+                <div class="p-4 rounded-lg bg-zinc-900 text-yellow-500">
+                    <i class="fa-solid fa-arrow-down-wide-short text-2xl"></i>
+                </div>
+                <div>
+                    <span class="text-xs text-zinc-400 block font-medium">Preço vs FIPE</span>
+                    <span class="text-xl font-bold text-g30orange">R$ 13.854 abaixo</span>
+                    <p class="text-[10px] text-zinc-500">Estratégia certeira de giro</p>
+                </div>
+            </div>
+            <!-- Stat 4 (Lucro Highlight) -->
+            <div class="bg-g30dark border border-zinc-800 p-5 rounded-xl flex items-center gap-4 shadow-glow-yellow/10">
+                <div class="p-4 rounded-lg bg-emerald-500/10 text-emerald-400">
+                    <i class="fa-solid fa-sack-dollar text-2xl"></i>
+                </div>
+                <div>
+                    <span class="text-xs text-emerald-400 block font-medium uppercase tracking-wider">Lucro Líquido</span>
+                    <span class="text-xl font-black text-g30orange">R$ 2.000,00</span>
+                    <p class="text-[10px] text-zinc-500">Resultado líquido garantido</p>
+                </div>
+            </div>
+            <!-- Stat 5 -->
+            <div class="bg-g30dark border border-zinc-800 p-5 rounded-xl flex items-center gap-4">
+                <div class="p-4 rounded-lg bg-zinc-900 text-emerald-500">
+                    <i class="fa-solid fa-arrows-spin text-2xl animate-spin-slow"></i>
+                </div>
+                <div>
+                    <span class="text-xs text-zinc-400 block font-medium">Status do Negócio</span>
+                    <span class="text-xl font-bold text-g30orange">Ativo & Girando</span>
+                    <p class="text-[10px] text-zinc-500">Estoque girando com agilidade</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chart Section & Visual Explanation -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Graphic Card (Left) -->
+            <div class="lg:col-span-7 bg-g30dark border border-zinc-800 p-6 rounded-2xl flex flex-col justify-between space-y-6">
+                <div>
+                    <h3 class="text-lg font-bold text-g30orange flex items-center gap-2">
+                        <i class="fa-solid fa-chart-simple text-g30orange"></i> Comparativo de Tempo de Venda
+                    </h3>
+                    <p class="text-xs text-zinc-400 mt-1">Velocidade média medida em dias para venda do veículo.</p>
+                </div>
+                
+                <div class="relative w-full h-64 md:h-80 flex items-center justify-center">
+                    <canvas id="tempoVendaChart"></canvas>
+                </div>
+                
+                <div class="bg-zinc-900/60 p-4 rounded-xl border border-zinc-800 text-xs text-zinc-400 flex items-start gap-2">
+                    <i class="fa-solid fa-circle-info text-g30yellow mt-0.5"></i>
+                    <span>Enquanto portais tradicionais exigem de você meses de anúncios caros, custos de pátio parado e depreciação física do veículo, a <strong>Vitrine G30 da AutoAvaliar</strong> conecta você instantaneamente aos compradores mais quentes do mercado.</span>
+                </div>
+            </div>
+
+            <!-- FIPE Strategy Card (Right) -->
+            <div class="lg:col-span-5 bg-g30dark border border-zinc-800 p-6 rounded-2xl flex flex-col justify-between space-y-6">
+                <div>
+                    <h3 class="text-lg font-bold text-g30orange flex items-center gap-2">
+                        <i class="fa-solid fa-calculator text-g30orange"></i> A Matemática do Giro Rápido
+                    </h3>
+                    <p class="text-xs text-zinc-400 mt-1">Colocar o preço estrategicamente atrai liquidez imediata.</p>
+                </div>
+
+                <div class="space-y-3">
+                    <!-- FIPE Price Row -->
+                    <div class="bg-g30gray p-4 rounded-xl border border-zinc-800 flex justify-between items-center">
+                        <div>
+                            <span class="text-xs text-zinc-400 block uppercase font-semibold">Tabela FIPE do Kicks</span>
+                            <span class="text-lg font-bold text-g30orange">R$ 79.854,00</span>
+                        </div>
+                        <span class="text-xs bg-zinc-800 px-2.5 py-1 rounded text-zinc-400">Preço de tabela</span>
+                    </div>
+
+                    <!-- G30 Price Row -->
+                    <div class="bg-gradient-to-r from-g30orange/20 to-g30yellow/10 p-4 rounded-xl border border-g30orange/30 flex justify-between items-center relative overflow-hidden">
+                        <div class="absolute right-0 top-0 h-full w-24 bg-gradient-to-l from-g30orange/5 to-transparent pointer-events-none"></div>
+                        <div>
+                            <span class="text-xs text-g30orange block uppercase font-bold tracking-wider">Seu Preço Vitrine G30</span>
+                            <span class="text-2xl font-black text-g30orange">R$ 66.000,00</span>
+                        </div>
+                        <span class="text-xs bg-g30orange text-white font-bold px-3 py-1 rounded-full shadow-glow-orange animate-pulse">Preço de Giro</span>
+                    </div>
+
+                    <!-- Profit Row -->
+                    <div class="bg-emerald-950/30 p-4 rounded-xl border border-emerald-500/30 flex justify-between items-center">
+                        <div>
+                            <span class="text-xs text-emerald-400 block uppercase font-bold tracking-wider">Lucro Líquido Realizado</span>
+                            <span class="text-xl font-black text-g30orange">R$ 2.000,00</span>
+                        </div>
+                        <span class="text-xs bg-emerald-500/20 text-emerald-400 font-bold px-3 py-1 rounded border border-emerald-500/30">
+                            <i class="fa-solid fa-money-bill-trend-up"></i> Margem no Bolso
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Strategic Simulation / Explanation -->
+                <div class="space-y-3">
+                    <span class="text-xs font-bold text-g30orange uppercase tracking-wider block">Por que isso é um excelente negócio?</span>
+                    <ul class="text-xs text-zinc-400 space-y-2.5">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check text-g30yellow mt-0.5"></i>
+                            <span><strong>Capital de Giro Ativo:</strong> Com R$ <span class="text-g30orange">66.000,00</span> em mãos no dia <span class="text-g30orange">1</span> e <strong>R$ <span class="text-g30orange">2.000,00</span> de lucro limpo</strong>, você pode recomprar e revender outro veículo imediatamente, gerando lucros compostos.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check text-g30yellow mt-0.5"></i>
+                            <span><strong>Custo Zero de Pátio:</strong> Carro parado na loja gera custo operacional e depreciação física. Vender rápido evita custos ocultos que corroem sua margem.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check text-g30yellow mt-0.5"></i>
+                            <span><strong>O Poder do PIX:</strong> Recebimento imediato na conta para liquidez sem intermediários travando seu caixa operacional.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pillars of Success / G30 Advantages -->
+        <section class="space-y-6">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <h2 class="text-2xl md:text-3xl font-black text-g30orange tracking-tight">Vantagens Exclusivas da Plataforma AutoAvaliar</h2>
+                <p class="text-zinc-400 text-sm">Entenda por que a Vitrine G30 é a ferramenta definitiva para o sucesso e crescimento da DP Veículos.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Pillar 1 -->
+                <div class="bg-g30dark border border-zinc-800 p-6 rounded-2xl hover:border-g30orange/50 transition-colors duration-300 space-y-4">
+                    <div class="h-12 w-12 rounded-xl bg-g30orange/10 border border-g30orange/30 flex items-center justify-center text-g30orange text-xl">
+                        <i class="fa-solid fa-eye animate-pulse"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-g30orange">Visibilidade Ampliada</h4>
+                    <p class="text-xs text-zinc-400 leading-relaxed">
+                        Seu veículo não fica exposto apenas para curiosos locais. Ele é apresentado diretamente em uma malha nacional e integrada de revendas qualificadas e compradores reais altamente propensos ao negócio.
+                    </p>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="bg-g30dark border border-zinc-800 p-6 rounded-2xl hover:border-g30yellow/50 transition-colors duration-300 space-y-4">
+                    <div class="h-12 w-12 rounded-xl bg-g30yellow/10 border border-g30yellow/30 flex items-center justify-center text-g30yellow text-xl">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-g30orange">Segurança Blindada</h4>
+                    <p class="text-xs text-zinc-400 leading-relaxed">
+                        Transações monitoradas, laudos cautelares validados (como o que você enviou à Mariana) e compradores verificados de ponta a ponta. Zero golpes, fraudes ou dores de cabeça burocráticas tradicionais.
+                    </p>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="bg-g30dark border border-zinc-800 p-6 rounded-2xl hover:border-g30orange/50 transition-colors duration-300 space-y-4">
+                    <div class="h-12 w-12 rounded-xl bg-g30orange/10 border border-g30orange/30 flex items-center justify-center text-g30orange text-xl">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-g30orange">Giro Rápido (Lógica B2B)</h4>
+                    <p class="text-xs text-zinc-400 leading-relaxed">
+                        O segredo do varejo automotivo está em vender rápido para comprar melhor de novo. O Kicks vendido no mesmo dia é a prova definitiva de que a velocidade maximiza o ROI da sua loja de forma sem precedentes.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customer Support & Mariana Notes (Human connection) -->
+        <section class="bg-zinc-950 border border-zinc-800 p-6 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-4">
+                <div class="relative">
+                    <div class="h-14 w-14 rounded-full bg-g30orange flex items-center justify-center font-extrabold text-g30black text-lg shadow-glow-orange">
+                        MP
+                    </div>
+                    <span class="absolute bottom-0 right-0 h-3 w-3 bg-green-500 rounded-full border-2 border-zinc-950"></span>
+                </div>
+                <div>
+                    <span class="text-xs text-g30yellow block uppercase tracking-widest font-bold">Gerente de Sucesso (CS)</span>
+                    <span class="text-lg font-bold text-g30orange">Mariana Pisciottano</span>
+                    <p class="text-xs text-zinc-400">Ativa e focada na aceleração da DP Veículos</p>
+                </div>
+            </div>
+
+            <!-- Notes Section with Mariana context -->
+            <div class="flex flex-wrap gap-3 md:justify-end">
+                <span class="px-3 py-1.5 bg-zinc-900 border border-zinc-800 rounded-lg text-xs text-zinc-300">
+                    <i class="fa-solid fa-paste text-g30orange mr-1"></i> Pacote Prata Ativado
+                </span>
+                <span class="px-3 py-1.5 bg-zinc-900 border border-zinc-800 rounded-lg text-xs text-zinc-300">
+                    <i class="fa-solid fa-route text-g30yellow mr-1"></i> Onboarding de Sucesso
+                </span>
+                <span class="px-3 py-1.5 bg-zinc-900 border border-zinc-800 rounded-lg text-xs text-zinc-300">
+                    <i class="fa-solid fa-bolt text-green-400 mr-1"></i> <span class="text-g30orange">1</span> Anúncio = <span class="text-g30orange">1</span> Venda Rápida
+                </span>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-g30dark border-t border-zinc-800 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <p class="text-xs text-zinc-500">
+                &copy; <span class="text-g30orange">2026</span> Vitrine G30 & AutoAvaliar. Todos os direitos reservados.
+            </p>
+            <div class="flex gap-6 text-xs text-zinc-400">
+                <a href="#" class="hover:text-g30yellow transition-colors">Termos de Uso</a>
+                <a href="#" class="hover:text-g30yellow transition-colors">Políticas de Segurança</a>
+                <a href="#" class="hover:text-g30yellow transition-colors">Contato Integrado</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive script for gallery, chart and confetti -->
+    <script>
+        // Trigger Confetti immediately on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            triggerConfetti();
+            renderChart();
+        });
+
+        // Function to switch gallery photos beautifully
+        function switchPhoto(imageSrc, thumbElement) {
+            const mainImg = document.getElementById('mainVehicleImage');
+            mainImg.style.opacity = 0;
+            
+            setTimeout(() => {
+                mainImg.src = imageSrc;
+                mainImg.style.opacity = 1;
+            }, 150);
+
+            // Update active border style on thumbnails
+            document.querySelectorAll('.gallery-thumb').forEach(btn => {
+                btn.classList.remove('border-g30orange', 'opacity-100');
+                btn.classList.add('border-zinc-700', 'opacity-60');
+            });
+            thumbElement.classList.remove('border-zinc-700', 'opacity-60');
+            thumbElement.classList.add('border-g30orange', 'opacity-100');
+        }
+
+        // Function to throw standard gorgeous confetti
+        function triggerConfetti() {
+            // Left side bursts
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { x: 0.1, y: 0.6 },
+                colors: ['#FACC15', '#F97316', '#EA580C', '#FFFFFF', '#141414']
+            });
+            // Right side bursts
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { x: 0.9, y: 0.6 },
+                colors: ['#FACC15', '#F97316', '#EA580C', '#FFFFFF', '#141414']
+            });
+        }
+
+        // Render the comparative bar chart using Chart.js with Orange accents
+        function renderChart() {
+            const ctx = document.getElementById('tempoVendaChart').getContext('2d');
+            
+            // Gradients for bars
+            const g30Gradient = ctx.createLinearGradient(0, 0, 0, 400);
+            g30Gradient.addColorStop(0, '#FACC15');
+            g30Gradient.addColorStop(1, '#F97316');
+
+            const otherGradient = ctx.createLinearGradient(0, 0, 0, 400);
+            otherGradient.addColorStop(0, '#3F3F46');
+            otherGradient.addColorStop(1, '#18181B');
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Vitrine G30 (AutoAvaliar)', 'Outros Portais de Venda'],
+                    datasets: [{
+                        label: 'Tempo para Venda (Dias)',
+                        data: [0.5, 45], // Same day (<1 day) vs 45 days
+                        backgroundColor: [g30Gradient, otherGradient],
+                        borderColor: ['#EA580C', '#52525B'],
+                        borderWidth: 2,
+                        borderRadius: 12,
+                        barThickness: 50,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    if(context.raw === 0.5) return ' Venda no MESMO DIA (menos de 12 horas)';
+                                    return ` Média de ${context.raw} dias para concluir o negócio`;
+                                }
+                            },
+                            backgroundColor: '#1E1E1E',
+                            titleColor: '#F97316',
+                            bodyColor: '#FFFFFF',
+                            borderColor: '#EA580C',
+                            borderWidth: 1
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: '#1E1E1E',
+                            },
+                            ticks: {
+                                color: '#F97316', // Orange numbers on Y Axis
+                                font: {
+                                    family: 'Plus Jakarta Sans',
+                                    weight: 'bold',
+                                    size: 11
+                                },
+                                callback: function(value) {
+                                    return value + ' Dias';
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                color: '#E4E4E7',
+                                font: {
+                                    family: 'Plus Jakarta Sans',
+                                    weight: 'bold',
+                                    size: 12
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
